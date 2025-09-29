@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lora:wght@400;500;700&display=swap');
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    /* New elegant serif font for body text */
+    font-family: 'Lora', serif;
+    box-sizing: border-box;
+}
+
+/* --- Body and Container Styling (Soft & Elegant) --- */
+body {
+    /* Soft, warm off-white background */
+    background: #fcfcf7;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 80px;
+}
+
+.todo-app {
+    width: 100%;
+    max-width: 650px; /* Wider for an open feel */
+    background: #ffffff;
+    padding: 50px 40px 80px; /* Increased padding for more white space */
+    /* Minimalistic, soft shadow */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    border: 1px solid #eee; /* Very subtle border */
+}
+
+h1 {
+    /* Dramatic, bold serif font for the title */
+    font-family: 'Playfair Display', serif;
+    color: #4a4e69; /* Deep slate blue/gray */
+    margin-bottom: 40px; /* Increased margin */
+    font-weight: 700;
+    text-align: center;
+    font-size: 38px; /* Larger title size */
+    letter-spacing: 0.5px;
+    position: relative;
+    text-transform: capitalize;
+}
+
+/* Remove the expressive emoji/symbol next to the title */
+h1::after {
+    content: none;
+}
+
+/* --- Input and Button row styling --- */
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Clean white background for input */
+    background: #fff;
+    border-radius: 8px; /* Less rounded corners */
+    padding: 4px;
+    margin-bottom: 40px; /* Increased margin */
+    border: 1px solid #ccc;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+#input-box {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 15px 20px; /* Increased vertical padding */
+    font-size: 19px; /* Larger input text */
+    color: #333;
+}
+
+button {
+    border: none;
+    outline: none;
+    padding: 15px 35px; /* More substantial button */
+    /* Calmer, professional blue */
+    background: #526f9e;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 6px; /* Match row sharp corners */
+    transition: background 0.2s ease;
+    box-shadow: 0 4px 10px rgba(82, 111, 158, 0.2);
+}
+
+button:hover {
+    background: #3c5478;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(82, 111, 158, 0.3);
+}
+
+/* --- List Item Styling --- */
+#list-container {
+    list-style: none;
+    padding: 0;
+}
+
+#list-container li {
+    font-size: 19px; /* Larger list item text */
+    padding: 20px 10px 20px 60px; /* More vertical and left padding for space */
+    user-select: none;
+    cursor: pointer;
+    position: relative;
+    /* Fine, clean line separator */
+    border-bottom: 1px solid #e5e5e5;
+    transition: background 0.1s;
+    color: #333;
+}
+
+#list-container li:last-child {
+    border-bottom: none;
+}
+
+/* Style for incomplete task marker */
+#list-container li::before {
+    /* Reverting to a simple, elegant circle border */
+    content: '';
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    border-radius: 50%;
+    border: 2px solid #526f9e; /* Elegant blue border */
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 0.2s;
+    /* Removing previous symbol content */
+    background-image: none;
+}
+
+/* Style for completed task */
+#list-container li.checked {
+    color: #a0a0a0;
+    text-decoration: line-through;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* Style for completed task marker (filled circle with checkmark) */
+#list-container li.checked::before {
+    background-color: #526f9e;
+    border: 2px solid #526f9e;
+    /* Reverting to a simple, white checkmark */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="white" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>');
+    background-size: 14px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Delete Button (X) styling */
+#list-container li span {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 35px;
+    height: 35px;
+    font-size: 24px;
+    line-height: 35px;
+    text-align: center;
+    border-radius: 50%;
+    transition: all 0.2s;
+    opacity: 0.2; /* Very subtle when inactive */
+    color: #4a4e69; /* Deep gray/blue */
+    content: '×'; /* Reverting to a classic 'X' symbol */
+}
+
+#list-container li span:hover {
+    background: #f7f7f7;
+    color: #d64d4d; /* Subtle red on hover for deletion */
+    opacity: 1;
+    transform: translateY(-50%) scale(1.05);
+}
